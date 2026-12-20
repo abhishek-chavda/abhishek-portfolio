@@ -169,7 +169,9 @@
   }
 
   &__media {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr);
     flex: 1 1 0;
     gap: 0.75rem;
     min-height: 0;
@@ -179,50 +181,15 @@
       gap: 1rem;
     }
 
-    @media (max-width: 1023px) {
-      display: grid;
+    @media (max-width: 767px) {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 0.75rem;
-    }
-  }
-
-  &__column {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    width: 40%;
-
-    @media (min-width: 640px) {
-      gap: 1rem;
-    }
-
-    .card__tile {
-      &:first-child {
-        height: clamp(130px, 16vw, 230px);
-      }
-
-      &:nth-child(2) {
-        height: clamp(160px, 22vw, 340px);
-      }
-    }
-
-    @media (min-width: 640px) {
-      .card__tile {
-        &:first-child {
-          flex: 230;
-          height: auto;
-        }
-
-        &:nth-child(2) {
-          flex: 340;
-          height: auto;
-        }
-      }
+      grid-template-rows: repeat(2, minmax(0, 1fr));
     }
   }
 
   &__tile {
+    min-width: 0;
+    min-height: 0;
     overflow: hidden;
     border-radius: 24px;
     background: #141414;
@@ -239,44 +206,9 @@
       border-radius: 50px;
     }
 
-    &--feature {
-      width: 60%;
-    }
-
     &:hover {
       img {
         transform: scale(1.04);
-      }
-    }
-  }
-
-  @media (max-width: 1023px) {
-    &__column {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: minmax(0, 1fr);
-      width: 100%;
-      height: 100%;
-      min-height: 0;
-
-      .card__tile {
-        &:first-child,
-        &:nth-child(2) {
-          flex: none;
-          height: 100%;
-          min-height: 0;
-          aspect-ratio: auto;
-        }
-      }
-    }
-
-    &__tile {
-      min-height: 0;
-
-      &--feature {
-        width: 100%;
-        height: 100%;
-        aspect-ratio: auto;
       }
     }
   }
@@ -354,35 +286,7 @@
     }
 
     &__media {
-      display: flex;
-      flex-direction: row;
       gap: 0.5rem;
-    }
-
-    &__column {
-      display: flex;
-      flex-direction: row;
-      gap: 0.5rem;
-      width: 50%;
-      height: 100%;
-      min-height: 0;
-
-      .card__tile {
-        &:first-child,
-        &:nth-child(2) {
-          flex: 1 1 0;
-          width: auto;
-          height: 100%;
-          min-height: 0;
-          aspect-ratio: auto;
-        }
-      }
-    }
-
-    &__tile--feature {
-      width: 50%;
-      height: 100%;
-      aspect-ratio: auto;
     }
 
     &__tech {

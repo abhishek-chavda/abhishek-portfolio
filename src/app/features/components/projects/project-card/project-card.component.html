@@ -20,26 +20,12 @@
     <p class="card__summary">{{ project().summary }}</p>
 
     <div class="card__media">
-      <div class="card__column">
-        @for (image of project().images.slice(0, 2); track image.src) {
-          <div class="card__tile">
-            <img
-              [src]="image.src"
-              [srcset]="imageSrcset(image.src)"
-              sizes="(min-width: 1024px) 40vw, 50vw"
-              [alt]="image.alt"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        }
-      </div>
-      @if (project().images[2]; as image) {
-        <div class="card__tile card__tile--feature">
+      @for (image of cardImages(); track image.src) {
+        <div class="card__tile">
           <img
             [src]="image.src"
             [srcset]="imageSrcset(image.src)"
-            sizes="(min-width: 1024px) 60vw, 100vw"
+            sizes="(max-width: 767px) 100vw, 50vw"
             [alt]="image.alt"
             loading="lazy"
             decoding="async"

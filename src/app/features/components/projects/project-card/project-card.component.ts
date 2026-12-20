@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Project } from '@models/portfolio.models';
+import { Project, ProjectImage } from '@models/portfolio.models';
 import { imageSrcset } from '@data/image-srcset';
 @Component({
   selector: 'app-project-card',
@@ -24,6 +24,12 @@ export class ProjectCardComponent {
   public readonly index = input.required<number>();
   public readonly total = input.required<number>();
   protected readonly imageSrcset = imageSrcset;
+
+  protected readonly cardImages = computed((): readonly ProjectImage[] => {
+    const images = this.project().images;
+    const feature = images[2] ?? images[1];
+    return feature && feature.src !== images[0]?.src ? [images[0], feature] : images.slice(0, 2);
+  });
 
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);
