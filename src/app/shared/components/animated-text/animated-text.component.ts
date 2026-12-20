@@ -57,9 +57,10 @@ export class AnimatedTextComponent {
         frame = 0;
         const rect = this.element.nativeElement.getBoundingClientRect();
         const viewport = window.innerHeight;
-        const start = viewport * 0.8;
-        const end = viewport * 0.2;
-        const value = (start - rect.top) / (start - end + rect.height);
+        const start = viewport * 0.9;
+        const finishBottom = viewport * 0.75;
+        const endTop = finishBottom - rect.height;
+        const value = (start - rect.top) / Math.max(start - endTop, 1);
         this.progress.set(Math.min(1, Math.max(0, value)));
       };
       const onScroll = (): void => {

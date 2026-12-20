@@ -2,34 +2,34 @@
   <app-hero />
   <app-marquee />
 
-  @defer (on idle) {
+  @defer (on viewport) {
     <app-about />
   } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
+    <div class="section-placeholder" id="about" aria-hidden="true"></div>
   }
 
-  @defer (on idle) {
+  @defer (on viewport) {
     <app-skills />
   } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
+    <div class="section-placeholder" id="skills" aria-hidden="true"></div>
   }
 
-  @defer (on idle) {
+  @defer (on viewport) {
     <app-experience />
   } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
+    <div class="section-placeholder" id="experience" aria-hidden="true"></div>
   }
 
-  @defer (on idle) {
+  @defer (on viewport) {
     <app-projects />
   } @placeholder {
-    <div class="section-placeholder section-placeholder--tall" aria-hidden="true"></div>
+    <div class="section-placeholder section-placeholder--tall" id="projects" aria-hidden="true"></div>
   }
 
-  @defer (on idle) {
+  @defer (on viewport) {
     <app-contact />
   } @placeholder {
-    <div class="section-placeholder" aria-hidden="true"></div>
+    <div class="section-placeholder" id="contact" aria-hidden="true"></div>
   }
 </main>
 <app-footer />

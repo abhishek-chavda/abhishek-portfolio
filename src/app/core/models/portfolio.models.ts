@@ -5,8 +5,6 @@ export interface NavItem {
 
 export interface Profile {
   readonly name: string;
-  readonly firstName: string;
-  readonly lastName: string;
   readonly title: string;
   readonly location: string;
   readonly phone: string;

@@ -4,11 +4,11 @@
   justify-content: center;
   position: sticky;
   top: 1rem;
-  height: min(85vh, calc(100dvh - 1rem - 1rem));
+  height: min(85vh, calc(100dvh - 1rem - 1rem), 765px);
 
   @media (min-width: 1024px) {
     top: 8rem;
-    height: min(85vh, calc(100dvh - 8rem - 1.5rem));
+    height: min(85vh, calc(100dvh - 8rem - 1.5rem), 748px);
   }
 
   .card-track {

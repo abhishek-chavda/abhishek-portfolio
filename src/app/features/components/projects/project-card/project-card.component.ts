@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Project } from '@models/portfolio.models';
+import { imageSrcset } from '@data/image-srcset';
 @Component({
   selector: 'app-project-card',
   imports: [RouterLink],
@@ -22,6 +23,7 @@ export class ProjectCardComponent {
   public readonly project = input.required<Project>();
   public readonly index = input.required<number>();
   public readonly total = input.required<number>();
+  protected readonly imageSrcset = imageSrcset;
 
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);

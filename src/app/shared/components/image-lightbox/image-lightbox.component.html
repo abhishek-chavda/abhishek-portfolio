@@ -48,7 +48,7 @@
             [attr.aria-label]="'View image ' + (index + 1) + ': ' + image.alt"
             [attr.aria-current]="index === activeIndex() ? 'true' : null"
           >
-            <img [src]="image.src" [alt]="''" loading="lazy" decoding="async" />
+            <img [src]="thumbnailSrc(image.src)" [alt]="''" loading="lazy" decoding="async" />
           </button>
         </div>
       }

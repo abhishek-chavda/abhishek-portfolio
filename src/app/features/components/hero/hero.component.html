@@ -1,21 +1,31 @@
 <section class="hero" id="home" aria-labelledby="hero-title">
   <app-header />
 
-  <div class="hero__title-wrap">
+  <div class="hero__title-wrap container">
     <div appReveal [appRevealDelay]="0.15" [appRevealY]="40">
-      <h1 class="hero__title heading-gradient" id="hero-title">Hi, i'm {{ profile().firstName }} </h1>
+      <h1 class="hero__title heading-gradient" id="hero-title">Hi, i'm {{ profile().name }}</h1>
     </div>
   </div>
 
   <div class="hero__objects hero__objects--face" aria-hidden="true" appMagnetic [appMagneticPadding]="150" [appMagneticStrength]="3">
     <div class="hero__objects-inner" appReveal [appRevealDelay]="0.6">
       <div class="hero__object hero__object--face">
-        <img class="hero__portrait" src="/images/hero-portrait.png" alt="" width="611" height="786" />
+        <img
+          class="hero__portrait"
+          src="/images/hero-portrait.webp"
+          srcset="/images/hero-portrait-480.webp 480w, /images/hero-portrait-640.webp 640w, /images/hero-portrait.webp 864w"
+          sizes="(max-width: 639px) 92vw, (max-width: 899px) 460px, 540px"
+          alt=""
+          width="864"
+          height="1152"
+          fetchpriority="high"
+          decoding="async"
+        />
       </div>
     </div>
   </div>
 
-  <div class="hero__bottom">
+  <div class="hero__bottom container">
     <div class="hero__copy" appReveal [appRevealDelay]="0.35" [appRevealY]="20">
       <p class="hero__intro">{{ profile().heroIntro }}</p>
     </div>

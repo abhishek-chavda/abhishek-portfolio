@@ -25,8 +25,11 @@
           <div class="card__tile">
             <img
               [src]="image.src"
+              [srcset]="imageSrcset(image.src)"
+              sizes="(min-width: 1024px) 40vw, 50vw"
               [alt]="image.alt"
               loading="lazy"
+              decoding="async"
             />
           </div>
         }
@@ -35,8 +38,11 @@
         <div class="card__tile card__tile--feature">
           <img
             [src]="image.src"
+            [srcset]="imageSrcset(image.src)"
+            sizes="(min-width: 1024px) 60vw, 100vw"
             [alt]="image.alt"
             loading="lazy"
+            decoding="async"
           />
         </div>
       }

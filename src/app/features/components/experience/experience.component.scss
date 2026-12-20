@@ -31,7 +31,9 @@
   }
 
   .timeline {
-    max-width: 72rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
     margin: 0 auto;
     padding: 0;
     list-style: none;
@@ -43,10 +45,6 @@
       transition:
         background-color 0.3s ease,
         transform 0.3s ease;
-
-      & + & {
-        margin-top: 1.25rem;
-      }
 
       &:hover {
         background: #111;
@@ -231,7 +229,6 @@
   .credentials {
     display: grid;
     gap: 1rem;
-    max-width: 72rem;
     margin: 2.5rem auto 0;
 
     @media (min-width: 640px) {

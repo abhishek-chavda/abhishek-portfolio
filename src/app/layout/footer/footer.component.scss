@@ -7,7 +7,7 @@
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  padding: 2rem 1.25rem 2.5rem;
+  padding: 2rem 0 2.5rem;
   border-top: 1px solid rgb(215 226 234 / 16%);
   background: #0c0c0c;
   color: #d7e2ea;
@@ -18,7 +18,7 @@
   @media (min-width: 768px) {
     flex-direction: row;
     justify-content: space-between;
-    padding: 2.25rem 2.5rem;
+    padding: 2.25rem 0;
   }
 
   a {
@@ -35,6 +35,20 @@
     &:focus-visible {
       outline: 2px solid #d7e2ea;
       outline-offset: 4px;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-inline: 1.25rem;
+
+    @media (min-width: 768px) {
+      flex-direction: row;
+      justify-content: space-between;
+      padding-inline: 2.5rem;
     }
   }
 

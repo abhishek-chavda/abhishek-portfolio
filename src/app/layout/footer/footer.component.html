@@ -1,11 +1,13 @@
 <footer class="footer">
-  <p class="footer__copy">© {{ year }} by {{ profile().name }}.</p>
+  <div class="container footer__inner">
+    <p class="footer__copy">© {{ year }} by {{ profile().name }}.</p>
 
-  <nav class="footer__links" aria-label="Footer">
-    <a [href]="'mailto:' + profile().email">Email</a>
-    <a [href]="profile().linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a [href]="profile().resume" download="Abhishek_Chavda_Full_Stack_Developer.pdf">Resume</a>
-  </nav>
+    <nav class="footer__links" aria-label="Footer">
+      <a [href]="'mailto:' + profile().email">Email</a>
+      <a [href]="profile().linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a [href]="profile().resume" download="Abhishek_Chavda_Full_Stack_Developer.pdf">Resume</a>
+    </nav>
 
-  <span class="footer__top-space" aria-hidden="true"></span>
+    <span class="footer__top-space" aria-hidden="true"></span>
+  </div>
 </footer>

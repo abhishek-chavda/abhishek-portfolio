@@ -10,6 +10,10 @@
   box-sizing: border-box;
 }
 
+:root {
+  --layout-max-width: 1600px;
+}
+
 html {
   background: $color-bg;
   scroll-behavior: smooth;
@@ -55,4 +59,10 @@ button {
 
 section[id] {
   scroll-margin-top: 5.5rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
 }

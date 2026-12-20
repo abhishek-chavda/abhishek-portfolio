@@ -15,6 +15,7 @@ import Swiper from 'swiper';
 import { A11y, Keyboard, Navigation, Thumbs } from 'swiper/modules';
 import type { ProjectImage } from '@models/portfolio.models';
 import 'swiper/css';
+import { thumbnailSrc } from '@data/image-srcset';
 
 @Component({
   selector: 'app-image-lightbox',
@@ -34,6 +35,7 @@ export class ImageLightboxComponent {
   public readonly closed = output<void>();
 
   public readonly activeIndex = signal(0);
+  protected readonly thumbnailSrc = thumbnailSrc;
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly destroyRef = inject(DestroyRef);

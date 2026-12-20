@@ -9,6 +9,7 @@ import { FooterComponent } from '@layout/footer/footer.component';
 import { HeaderComponent } from '@layout/header/header.component';
 import { RevealDirective } from '@directives/reveal.directive';
 import { ImageLightboxComponent } from '@shared-components/image-lightbox/image-lightbox.component';
+import { imageSrcset } from '@data/image-srcset';
 
 @Component({
   selector: 'app-project-detail',
@@ -37,6 +38,7 @@ export class ProjectDetailComponent {
   });
 
   public readonly lightboxIndex = signal<number | null>(null);
+  protected readonly imageSrcset = imageSrcset;
 
   public openLightbox(index: number): void {
     this.lightboxIndex.set(index);

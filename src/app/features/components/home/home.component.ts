@@ -124,7 +124,7 @@ export class HomeComponent {
         this.scroll.setActiveSection(fragment);
       }
 
-      if (Date.now() - started > 3000) {
+      if (Date.now() - started > 15000) {
         this.clearFragmentWatch();
       }
     };

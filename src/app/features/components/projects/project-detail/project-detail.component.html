@@ -1,6 +1,6 @@
 <app-header [trackActive]="false" />
 
-<main class="detail" id="main-content">
+<main class="detail container" id="main-content">
   @if (project(); as item) {
     <a class="detail__back" [routerLink]="['/']" fragment="projects">← Back to projects</a>
 
@@ -92,8 +92,11 @@
           >
             <img
               [src]="image.src"
+              [srcset]="imageSrcset(image.src)"
+              sizes="(min-width: 768px) 50vw, 100vw"
               [alt]="image.alt"
-              loading="lazy"
+              [attr.loading]="index === 0 ? 'eager' : 'lazy'"
+              [attr.fetchpriority]="index === 0 ? 'high' : null"
               decoding="async"
             />
           </button>
@@ -123,9 +126,11 @@
 <app-footer />
 
 @if (lightboxIndex() !== null && project(); as item) {
-  <app-image-lightbox
-    [images]="item.gallery"
-    [startIndex]="lightboxIndex() ?? 0"
-    (closed)="closeLightbox()"
-  />
+  @defer (when lightboxIndex() !== null) {
+    <app-image-lightbox
+      [images]="item.gallery"
+      [startIndex]="lightboxIndex() ?? 0"
+      (closed)="closeLightbox()"
+    />
+  }
 }

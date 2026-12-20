@@ -19,6 +19,21 @@
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preload" href="/fonts/kanit-900.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      if (location.pathname === '/' || location.pathname === '/index.html') {
+        var portrait = document.createElement('link');
+        portrait.rel = 'preload';
+        portrait.as = 'image';
+        portrait.href = '/images/hero-portrait.webp';
+        portrait.setAttribute(
+          'imagesrcset',
+          '/images/hero-portrait-480.webp 480w, /images/hero-portrait-640.webp 640w, /images/hero-portrait.webp 864w',
+        );
+        portrait.setAttribute('imagesizes', '(max-width: 639px) 92vw, (max-width: 899px) 460px, 540px');
+        portrait.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(portrait);
+      }
+    </script>
   </head>
   <body>
     <app-root></app-root>
