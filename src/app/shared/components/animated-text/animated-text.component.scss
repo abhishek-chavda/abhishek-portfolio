@@ -1,0 +1,27 @@
+:host {
+  display: block;
+}
+
+.animated-text {
+  margin: 0;
+
+  .word {
+    display: inline-block;
+    white-space: nowrap;
+
+    .character {
+      position: relative;
+      display: inline-block;
+
+      .placeholder {
+        visibility: hidden;
+      }
+
+      .visible {
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+    }
+  }
+}

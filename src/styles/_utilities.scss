@@ -1,0 +1,107 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: $space-3;
+  left: $space-3;
+  z-index: $z-skip;
+  padding: $space-2 $space-4;
+  border-radius: $radius-pill;
+  background: $color-light;
+  color: $color-ink;
+  font-weight: $weight-medium;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform $duration-fast $ease-out;
+
+  &:focus {
+    transform: translateY(0);
+  }
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: $radius-pill;
+  background: $gradient-button;
+  box-shadow: $shadow-button;
+  outline: 2px solid $color-light;
+  outline-offset: -3px;
+  color: $color-light;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: $weight-medium;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition:
+    transform $duration-fast $ease-standard,
+    box-shadow $duration-fast $ease-standard;
+
+  @include sm {
+    padding: 0.875rem 2.5rem;
+    font-size: 0.875rem;
+  }
+
+  @include md {
+    padding: 1rem 3rem;
+    font-size: 1rem;
+  }
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: $shadow-button-hover;
+  }
+
+  @include focus-ring;
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid $color-border;
+  border-radius: $radius-pill;
+  background: transparent;
+  color: $color-text;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: $weight-medium;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.75rem 2rem;
+  cursor: pointer;
+  transition:
+    background-color $duration-fast $ease-standard,
+    transform $duration-fast $ease-standard;
+
+  @include sm {
+    padding: 0.875rem 2.5rem;
+    font-size: 1rem;
+  }
+
+  &:hover {
+    background: rgb(215 226 234 / 10%);
+    transform: scale(1.03);
+  }
+
+  @include focus-ring;
+}

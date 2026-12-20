@@ -1,0 +1,58 @@
+@use 'styles/fonts';
+@use 'styles/variables' as *;
+@use 'styles/typography';
+@use 'styles/animations';
+@use 'styles/utilities';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: $color-bg;
+  scroll-behavior: smooth;
+  scrollbar-color: $color-scrollbar $color-bg;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: $color-bg;
+  overflow-x: clip;
+
+  &.menu-open {
+    overflow: hidden;
+  }
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+
+  &-track {
+    background: $color-bg;
+  }
+
+  &-thumb {
+    background: $color-scrollbar;
+    border-radius: 8px;
+  }
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}

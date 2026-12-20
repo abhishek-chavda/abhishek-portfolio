@@ -1,0 +1,35 @@
+<main id="main-content">
+  <app-hero />
+  <app-marquee />
+
+  @defer (on idle) {
+    <app-about />
+  } @placeholder {
+    <div class="section-placeholder" aria-hidden="true"></div>
+  }
+
+  @defer (on idle) {
+    <app-skills />
+  } @placeholder {
+    <div class="section-placeholder" aria-hidden="true"></div>
+  }
+
+  @defer (on idle) {
+    <app-experience />
+  } @placeholder {
+    <div class="section-placeholder" aria-hidden="true"></div>
+  }
+
+  @defer (on idle) {
+    <app-projects />
+  } @placeholder {
+    <div class="section-placeholder section-placeholder--tall" aria-hidden="true"></div>
+  }
+
+  @defer (on idle) {
+    <app-contact />
+  } @placeholder {
+    <div class="section-placeholder" aria-hidden="true"></div>
+  }
+</main>
+<app-footer />

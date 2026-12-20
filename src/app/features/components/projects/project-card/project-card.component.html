@@ -1,0 +1,53 @@
+<div class="card-track">
+  <article
+    class="card"
+    [style.top.px]="index() * 28"
+    [style.--stack-offset.px]="index() * 28"
+    [style.transform]="'scale(' + scale() + ')'"
+    [attr.aria-labelledby]="'project-' + project().slug"
+  >
+    <header class="card__header">
+      <div class="card__identity">
+        <span class="card__number">{{ project().number }}</span>
+        <div class="card__titles">
+          <span class="card__category">{{ project().group }} · {{ project().category }}</span>
+          <h3 class="card__name" [id]="'project-' + project().slug">{{ project().name }}</h3>
+        </div>
+      </div>
+      <a class="outline-button card__button" [routerLink]="['/projects', project().slug]">View Details</a>
+    </header>
+
+    <p class="card__summary">{{ project().summary }}</p>
+
+    <div class="card__media">
+      <div class="card__column">
+        @for (image of project().images.slice(0, 2); track image.src) {
+          <div class="card__tile">
+            <img
+              [src]="image.src"
+              [alt]="image.alt"
+              loading="lazy"
+            />
+          </div>
+        }
+      </div>
+      @if (project().images[2]; as image) {
+        <div class="card__tile card__tile--feature">
+          <img
+            [src]="image.src"
+            [alt]="image.alt"
+            loading="lazy"
+          />
+        </div>
+      }
+    </div>
+
+    @if (project().technologies.length) {
+      <ul class="card__tech" aria-label="Technologies">
+        @for (technology of project().technologies; track technology) {
+          <li>{{ technology }}</li>
+        }
+      </ul>
+    }
+  </article>
+</div>

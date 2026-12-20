@@ -1,0 +1,32 @@
+$color-bg: #0c0c0c;
+$color-light: #ffffff;
+$color-text: #d7e2ea;
+$color-ink: #0c0c0c;
+$color-border: #d7e2ea;
+$color-scrollbar: #3a3a3a;
+
+$gradient-heading: linear-gradient(#646973 0%, #bbccd7 100%);
+$gradient-button: linear-gradient(123deg, #18011f 7%, #b600a8 37%, #7621b0 72%, #be4c00 100%);
+$shadow-button: 0 4px 4px rgb(181 1 167 / 25%), 4px 4px 12px #7721b1 inset;
+$shadow-button-hover: 0 8px 24px rgb(181 1 167 / 38%), 4px 4px 12px #7721b1 inset;
+
+$font-family: 'Kanit', sans-serif;
+$weight-regular: 400;
+$weight-medium: 500;
+$weight-black: 900;
+
+$space-2: 0.5rem;
+$space-3: 0.75rem;
+$space-4: 1rem;
+
+$radius-pill: 9999px;
+
+$duration-fast: 0.2s;
+$duration-slow: 0.7s;
+$ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+$ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+$z-skip: 100;
+
+$bp-sm: 640px;
+$bp-md: 768px;

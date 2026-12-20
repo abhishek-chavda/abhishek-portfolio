@@ -1,0 +1,11 @@
+<section class="projects" id="projects" aria-labelledby="projects-title">
+  <div appReveal [appRevealY]="40">
+    <h2 class="section-title projects__title" id="projects-title">Project</h2>
+  </div>
+
+  <div class="projects__list">
+    @for (project of projects(); track project.slug; let index = $index) {
+      <app-project-card [project]="project" [index]="index" [total]="projects().length" />
+    }
+  </div>
+</section>

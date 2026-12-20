@@ -1,0 +1,14 @@
+<section class="marquee" aria-label="Project previews">
+  <div class="marquee__rows">
+    <div class="marquee__row" [style.transform]="'translate3d(' + (offset() - 200) + 'px, 0, 0)'">
+      @for (image of rowOne(); track $index) {
+        <img class="marquee__image" [src]="image.src" alt="" width="420" height="270" loading="lazy" decoding="async" />
+      }
+    </div>
+    <div class="marquee__row" [style.transform]="'translate3d(' + -(offset() - 200) + 'px, 0, 0)'">
+      @for (image of rowTwo(); track $index) {
+        <img class="marquee__image" [src]="image.src" alt="" width="420" height="270" loading="lazy" decoding="async" />
+      }
+    </div>
+  </div>
+</section>

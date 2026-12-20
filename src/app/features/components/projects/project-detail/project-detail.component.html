@@ -1,0 +1,131 @@
+<app-header [trackActive]="false" />
+
+<main class="detail" id="main-content">
+  @if (project(); as item) {
+    <a class="detail__back" [routerLink]="['/']" fragment="projects">← Back to projects</a>
+
+    <header class="detail__header" appReveal [appRevealY]="30">
+      <div class="detail__heading">
+        <span class="detail__number">{{ item.number }}</span>
+        <h1 class="detail__title heading-gradient">{{ item.name }}</h1>
+      </div>
+      <p class="detail__category">{{ item.group }} · {{ item.category }}</p>
+    </header>
+
+    <p class="detail__description" appReveal [appRevealDelay]="0.1">{{ item.description }}</p>
+
+    <div class="detail__actions" appReveal [appRevealDelay]="0.15">
+      @if (item.liveUrl) {
+        <a class="outline-button" [href]="item.liveUrl" target="_blank" rel="noopener noreferrer">Live Project</a>
+      }
+      <a class="pill-button" [routerLink]="['/']" fragment="contact">Contact Me</a>
+    </div>
+
+    <section class="detail__panel detail__technologies" aria-labelledby="tech-title" appReveal>
+      <h2 id="tech-title">Technologies</h2>
+      @if (item.technologies.length) {
+        <ul class="detail__tech">
+          @for (technology of item.technologies; track technology) {
+            <li>{{ technology }}</li>
+          }
+        </ul>
+      } @else {
+        <p class="detail__note">Technology details for this project are not listed in the available sources.</p>
+      }
+    </section>
+
+    @if (item.portals; as portals) {
+      <div class="detail__portals">
+        @for (portal of portals; track portal.title; let index = $index) {
+          <section class="detail__panel" [attr.aria-labelledby]="'portal-' + index" appReveal [appRevealDelay]="index * 0.1">
+            <p class="detail__portal-label">Portal</p>
+            <h2 [id]="'portal-' + index">{{ portal.title }}</h2>
+            <p class="detail__portal-description">{{ portal.description }}</p>
+            <ul>
+              @for (contribution of portal.contributions; track contribution) {
+                <li>{{ contribution }}</li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    }
+
+    @if (!item.portals) {
+      <section class="detail__panel detail__contributions" aria-labelledby="contributions-title" appReveal>
+        <h2 id="contributions-title">
+          @switch (item.slug) {
+            @case ('w2ms') {
+              Project overview
+            }
+            @default {
+              My contribution
+            }
+          }
+        </h2>
+        <ul>
+          @for (contribution of item.contributions; track contribution) {
+            <li>{{ contribution }}</li>
+          }
+        </ul>
+      </section>
+    }
+
+    @if (item.gallery.length) {
+      <h2 class="detail__section-title">
+        @if (item.portals) {
+          {{ item.portals[0].title }}
+        } @else {
+          Project images
+        }
+      </h2>
+    }
+
+    <section class="detail__gallery" aria-label="Project images">
+      @for (image of item.gallery; track image.src; let index = $index) {
+        <figure appReveal [appRevealDelay]="(index % 3) * 0.08">
+          <button
+            class="detail__gallery-button"
+            type="button"
+            [attr.aria-label]="'Open image ' + (index + 1) + ': ' + image.alt"
+            (click)="openLightbox(index)"
+          >
+            <img
+              [src]="image.src"
+              [alt]="image.alt"
+              loading="lazy"
+              decoding="async"
+            />
+          </button>
+        </figure>
+      }
+    </section>
+
+    <nav class="detail__pager" aria-label="Other projects">
+      @if (previous(); as prev) {
+        <a [routerLink]="['/projects', prev.slug]">
+          <span>Previous</span>
+          <strong>{{ prev.number }} · {{ prev.name }}</strong>
+        </a>
+      } @else {
+        <span></span>
+      }
+      @if (next(); as upcoming) {
+        <a class="detail__next" [routerLink]="['/projects', upcoming.slug]">
+          <span>Next</span>
+          <strong>{{ upcoming.number }} · {{ upcoming.name }}</strong>
+        </a>
+      }
+    </nav>
+  }
+</main>
+
+<app-footer />
+
+@if (lightboxIndex() !== null && project(); as item) {
+  <app-image-lightbox
+    [images]="item.gallery"
+    [startIndex]="lightboxIndex() ?? 0"
+    (closed)="closeLightbox()"
+  />
+}

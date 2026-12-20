@@ -1,0 +1,15 @@
+<p class="animated-text" [attr.aria-label]="text()">
+  @for (word of words(); track $index; let last = $last) {
+    <span class="word" aria-hidden="true">
+      @for (character of word.characters; track character.index) {
+        <span class="character">
+          <span class="placeholder">{{ character.value }}</span>
+          <span class="visible" [style.opacity]="opacityFor(character.index)">{{ character.value }}</span>
+        </span>
+      }
+    </span>
+    @if (!last) {
+      <span class="space" aria-hidden="true">&nbsp;</span>
+    }
+  }
+</p>

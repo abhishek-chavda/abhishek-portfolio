@@ -1,0 +1,15 @@
+<a class="skip-link" href="#main-content">Skip to content</a>
+<router-outlet />
+
+<div class="to-top-track">
+  <button
+    type="button"
+    class="to-top"
+    [class.is-visible]="showBackToTop()"
+    [attr.aria-hidden]="showBackToTop() ? null : 'true'"
+    [attr.tabindex]="showBackToTop() ? 0 : -1"
+    (click)="scroll.scrollToTop()"
+  >
+    Back to top ↑
+  </button>
+</div>

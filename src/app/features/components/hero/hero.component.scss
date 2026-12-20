@@ -1,0 +1,251 @@
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 560px;
+  overflow-x: clip;
+
+  @media (max-width: 899px), (max-height: 560px) {
+    height: auto;
+    min-height: 100svh;
+  }
+
+  &__title-wrap {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  &__title {
+    width: 100%;
+    margin-top: 1.5rem;
+    font-size: 12.2vw;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+
+    @media (min-width: 640px) {
+      margin-top: 1rem;
+      font-size: 12.4vw;
+    }
+
+    @media (min-width: 768px) {
+      margin-top: 0.75rem;
+      font-size: min(12.5vw, 11rem);
+    }
+  }
+
+  &__objects {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 10;
+    width: min(86vw, 680px);
+    height: min(52svh, 460px);
+    transform: translate(-50%, -42%);
+    pointer-events: none;
+
+    &--face {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: none;
+    }
+  }
+
+  &__objects-inner,
+  &__object {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__object {
+    &--face {
+      top: 9%;
+      right: auto;
+      bottom: auto;
+      left: 50%;
+      width: auto;
+      height: min(82svh, 720px);
+      transform: translateX(-50%);
+
+      @media (max-width: 899px) {
+        top: 12%;
+        height: min(68svh, 620px);
+      }
+
+      @media (max-width: 639px) {
+        top: 17%;
+        height: min(60svh, 520px);
+      }
+    }
+  }
+
+  &__portrait {
+    display: block;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  @media (max-width: 899px), (max-height: 560px) {
+    &__objects--face {
+      position: relative;
+      inset: auto;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin-block: 0.75rem;
+      transform: none;
+    }
+
+    &__objects-inner {
+      position: relative;
+      inset: auto;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    &__object--face {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      left: auto;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      height: auto;
+      transform: none;
+    }
+
+    &__portrait {
+      max-width: min(92%, 460px);
+      height: auto;
+      max-height: min(52svh, 520px);
+    }
+
+    &__bottom {
+      margin-top: 0;
+      padding-top: 0.5rem;
+    }
+  }
+
+  @media (max-height: 560px) {
+    &__title {
+      margin-top: 0.5rem;
+      font-size: min(11vw, 4.5rem);
+    }
+
+    &__portrait {
+      max-height: min(48svh, 260px);
+    }
+
+    &__bottom {
+      padding-bottom: 1rem;
+    }
+  }
+
+  &__bottom {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: auto;
+    padding: 0 1.5rem 1.75rem;
+
+    @media (min-width: 640px) {
+      padding: 0 1.5rem 2rem;
+    }
+
+    @media (min-width: 768px) {
+      padding: 0 2.5rem 2.5rem;
+    }
+
+    @media (max-width: 899px) {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.25rem;
+    }
+  }
+
+  &__copy {
+    min-width: 0;
+    max-width: 34rem;
+    padding-left: 1rem;
+    border-left: 2px solid transparent;
+    border-image: linear-gradient(180deg, #b600a8, #be4c00) 1;
+
+    @media (max-width: 639px) {
+      max-width: 100%;
+    }
+  }
+
+  &__intro {
+    max-width: 34rem;
+    color: #d7e2ea;
+    font-size: clamp(0.95rem, 1.2vw, 1.125rem);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    text-wrap: pretty;
+    hyphens: manual;
+    overflow-wrap: normal;
+
+    @media (max-width: 639px) {
+      max-width: 100%;
+      font-size: 0.95rem;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    gap: 0.75rem;
+
+    @media (min-width: 640px) {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    @media (max-width: 899px) {
+      flex-direction: row;
+      align-items: center;
+      align-self: stretch;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 639px) {
+      .pill-button,
+      .outline-button {
+        padding-inline: 1.1rem;
+        font-size: 0.72rem;
+      }
+    }
+  }
+
+  &__projects {
+    padding-block: 0.6rem;
+  }
+}

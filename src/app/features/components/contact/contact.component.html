@@ -1,0 +1,63 @@
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact__decor contact__decor--left" aria-hidden="true">
+    @defer (on viewport) {
+      <app-object-3d kind="smiley" />
+    } @placeholder {
+      <span></span>
+    }
+  </div>
+  <div class="contact__decor contact__decor--right" aria-hidden="true">
+    @defer (on viewport) {
+      <app-object-3d kind="cursor" />
+    } @placeholder {
+      <span></span>
+    }
+  </div>
+
+  <div class="contact__content">
+    <div appReveal [appRevealY]="40">
+      <h2 class="section-title" id="contact-title">Contact</h2>
+    </div>
+
+    <p class="contact__lead" appReveal [appRevealDelay]="0.1">
+      Have a project, a role, or a collaboration in mind? Reach out by email, phone, or LinkedIn.
+    </p>
+
+    <div class="contact__grid">
+      <a class="contact__item" [href]="'mailto:' + profile().email" appReveal [appRevealDelay]="0.15">
+        <span class="contact__label">Email</span>
+        <span class="contact__value">{{ profile().email }}</span>
+      </a>
+      <a class="contact__item" [href]="profile().phoneHref" appReveal [appRevealDelay]="0.2">
+        <span class="contact__label">Phone</span>
+        <span class="contact__value">{{ profile().phone }}</span>
+      </a>
+      <a
+        class="contact__item"
+        [href]="profile().linkedin"
+        target="_blank"
+        rel="noopener noreferrer"
+        appReveal
+        [appRevealDelay]="0.25"
+      >
+        <span class="contact__label">LinkedIn</span>
+        <span class="contact__value">{{ profile().linkedinLabel }}</span>
+      </a>
+      <div class="contact__item" appReveal [appRevealDelay]="0.3">
+        <span class="contact__label">Location</span>
+        <span class="contact__value">{{ profile().location }}</span>
+      </div>
+    </div>
+
+    <div class="contact__actions" appReveal [appRevealDelay]="0.35">
+      <a class="pill-button" [href]="'mailto:' + profile().email">Email Me</a>
+      <a class="outline-button" [href]="profile().resume" download="Abhishek_Chavda_Full_Stack_Developer.pdf">
+        Download Resume
+      </a>
+      <button type="button" class="outline-button" (click)="copyEmail()">
+        {{ copied() ? 'Email Copied' : 'Copy Email' }}
+      </button>
+    </div>
+    <p class="visually-hidden" aria-live="polite">{{ copied() ? 'Email address copied to clipboard' : '' }}</p>
+  </div>
+</section>

@@ -1,0 +1,7 @@
+.section-placeholder {
+  min-height: 100vh;
+
+  &--tall {
+    min-height: 300vh;
+  }
+}

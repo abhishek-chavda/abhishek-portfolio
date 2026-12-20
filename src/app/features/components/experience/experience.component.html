@@ -1,0 +1,70 @@
+<section class="experience" id="experience" aria-labelledby="experience-title">
+  <div appReveal [appRevealY]="40">
+    <h2 class="section-title experience__title" id="experience-title">Experience</h2>
+  </div>
+
+  <ol class="timeline">
+    @for (item of experience(); track item.number; let index = $index) {
+      <li class="timeline__item" appReveal [appRevealDelay]="index * 0.1">
+        <button
+          type="button"
+          class="timeline__header"
+          [attr.aria-expanded]="isOpen(index)"
+          [attr.aria-controls]="'experience-panel-' + index"
+          (click)="toggle(index)"
+        >
+          <span class="timeline__number">{{ item.number }}</span>
+          <span class="timeline__summary">
+            <span class="timeline__duration">{{ item.duration }}</span>
+            <span class="timeline__role">{{ item.role }}</span>
+            <span class="timeline__company">{{ item.company }}</span>
+          </span>
+          <span class="timeline__toggle" aria-hidden="true">{{ isOpen(index) ? '−' : '+' }}</span>
+        </button>
+
+        <div class="timeline__panel" [id]="'experience-panel-' + index" [hidden]="!isOpen(index)">
+          <ul class="timeline__projects" aria-label="Projects">
+            @for (project of item.projects; track project) {
+              <li>{{ project }}</li>
+            }
+          </ul>
+          <ul class="timeline__responsibilities">
+            @for (responsibility of item.responsibilities; track responsibility) {
+              <li>{{ responsibility }}</li>
+            }
+          </ul>
+        </div>
+      </li>
+    }
+  </ol>
+
+  <div class="credentials">
+    <article class="credential" appReveal>
+      <p class="credential__label">Education</p>
+      <h3>{{ education().degree }}</h3>
+      <p>{{ education().institution }}</p>
+      <p class="credential__meta">{{ education().duration }}</p>
+    </article>
+
+    <article class="credential" appReveal [appRevealDelay]="0.1">
+      <p class="credential__label">Awards &amp; Recognition</p>
+      <ul class="credential__list">
+        @for (award of awards(); track award.title) {
+          <li>
+            <strong>{{ award.title }}</strong>
+            <span>{{ award.organization }} · {{ award.year }}</span>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <article class="credential" appReveal [appRevealDelay]="0.2">
+      <p class="credential__label">Languages</p>
+      <ul class="credential__list">
+        @for (language of languages(); track language) {
+          <li>{{ language }}</li>
+        }
+      </ul>
+    </article>
+  </div>
+</section>

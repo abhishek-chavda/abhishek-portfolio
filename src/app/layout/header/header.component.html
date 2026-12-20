@@ -1,0 +1,51 @@
+<header class="navbar" [class.is-open]="menuOpen()">
+  <div class="navbar__bar">
+    <a
+      class="navbar__logo"
+      routerLink="/"
+      aria-label="AC, go to home"
+      (click)="onHome($event)"
+    >
+      AC
+    </a>
+
+    <button
+      class="navbar__toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="primary-navigation"
+      [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggleMenu()"
+    >
+      <span class="navbar__toggle-line"></span>
+      <span class="navbar__toggle-line"></span>
+      <span class="navbar__toggle-line"></span>
+    </button>
+
+    <nav class="navbar__menu" id="primary-navigation" aria-label="Primary">
+      <a
+        class="navigation__link"
+        [class.is-active]="trackActive() && isHomeActive()"
+        routerLink="/"
+        fragment="home"
+        [attr.aria-current]="trackActive() && isHomeActive() ? 'location' : null"
+        (click)="onHome($event)"
+      >
+        Home
+      </a>
+
+      @for (item of navItems(); track item.fragment) {
+        <a
+          class="navigation__link"
+          [class.is-active]="trackActive() && activeSection() === item.fragment"
+          [routerLink]="['/']"
+          [fragment]="item.fragment"
+          [attr.aria-current]="trackActive() && activeSection() === item.fragment ? 'location' : null"
+          (click)="onNavigate($event, item.fragment)"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </div>
+</header>

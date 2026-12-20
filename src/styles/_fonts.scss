@@ -1,0 +1,9 @@
+@each $weight in 300, 400, 500, 900 {
+  @font-face {
+    font-family: 'Kanit';
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url('/fonts/kanit-#{$weight}.woff2') format('woff2');
+  }
+}

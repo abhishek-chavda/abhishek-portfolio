@@ -1,0 +1,204 @@
+:host {
+  display: block;
+  position: relative;
+  z-index: 50;
+  height: 4.5rem;
+
+  @media (min-width: 768px) {
+    height: 5.25rem;
+  }
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 50;
+  background: rgb(12 12 12 / 82%);
+  border-bottom: 1px solid rgb(215 226 234 / 10%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  &__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
+    padding: 0.75rem 1rem;
+
+    @media (min-width: 640px) {
+      padding-inline: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      min-height: 5.25rem;
+      padding: 1rem 2.5rem;
+    }
+  }
+
+  &__logo {
+    position: relative;
+    z-index: 2;
+    color: #d7e2ea;
+    font-size: 1.65rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+
+    @media (min-width: 768px) {
+      font-size: 2rem;
+    }
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #d7e2ea;
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+  }
+
+  &__toggle {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid rgb(215 226 234 / 35%);
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+
+    @media (min-width: 768px) {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #d7e2ea;
+      outline-offset: 3px;
+    }
+
+    &-line {
+      display: block;
+      width: 1.15rem;
+      height: 2px;
+      border-radius: 2px;
+      background: #d7e2ea;
+      transition:
+        transform 0.25s ease,
+        opacity 0.2s ease;
+    }
+  }
+
+  &.is-open {
+    .navbar__toggle-line {
+      &:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      &:nth-child(2) {
+        opacity: 0;
+      }
+
+      &:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+    }
+
+    @media (max-width: 767px) {
+      .navbar__menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        left: 0;
+        height: calc(100dvh - 4.5rem);
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.35rem;
+        padding: 1.5rem 1.25rem 2rem;
+        overflow-y: auto;
+        background: #0c0c0c;
+      }
+    }
+  }
+
+  &__menu {
+    display: none;
+
+    @media (min-width: 768px) {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(1rem, 2.6vw, 2.5rem);
+    }
+
+    .navigation__link {
+      position: relative;
+      color: #d7e2ea;
+      font-size: 1rem;
+      white-space: nowrap;
+      font-weight: 500;
+      letter-spacing: 0.025em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: opacity 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+      @media (min-width: 1024px) {
+        font-size: 1.2rem;
+      }
+
+      @media (max-width: 767px) {
+        width: 100%;
+        padding: 0.85rem 0.25rem;
+        border-bottom: 1px solid rgb(215 226 234 / 12%);
+        font-size: 1.35rem;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        bottom: -0.35rem;
+        left: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #b600a8, #be4c00);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+
+        @media (max-width: 767px) {
+          bottom: 0.45rem;
+          width: 2.5rem;
+        }
+      }
+
+      &:hover {
+        opacity: 0.7;
+      }
+
+      &.is-active::after {
+        transform: scaleX(1);
+      }
+
+      &:focus-visible {
+        outline: 2px solid #d7e2ea;
+        outline-offset: 4px;
+        border-radius: 2px;
+      }
+    }
+  }
+}

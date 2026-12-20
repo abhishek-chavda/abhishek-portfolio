@@ -1,0 +1,56 @@
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="decor decor--moon" appReveal [appRevealDelay]="0.1" [appRevealX]="-80" [appRevealY]="0">
+    @defer (on viewport) {
+      <app-object-3d kind="moon" />
+    } @placeholder {
+      <span class="decor__placeholder"></span>
+    }
+  </div>
+  <div class="decor decor--brick" appReveal [appRevealDelay]="0.15" [appRevealX]="80" [appRevealY]="0">
+    @defer (on viewport) {
+      <app-object-3d kind="brick" />
+    } @placeholder {
+      <span class="decor__placeholder"></span>
+    }
+  </div>
+  <div class="decor decor--smiley" appReveal [appRevealDelay]="0.25" [appRevealX]="-80" [appRevealY]="0">
+    @defer (on viewport) {
+      <app-object-3d kind="smiley" />
+    } @placeholder {
+      <span class="decor__placeholder"></span>
+    }
+  </div>
+  <div class="decor decor--cursor" appReveal [appRevealDelay]="0.3" [appRevealX]="80" [appRevealY]="0">
+    @defer (on viewport) {
+      <app-object-3d kind="cursor" />
+    } @placeholder {
+      <span class="decor__placeholder"></span>
+    }
+  </div>
+
+  <div class="about__content">
+    <div appReveal [appRevealY]="40">
+      <h2 class="section-title" id="about-title">About me</h2>
+    </div>
+
+    <div class="about__body">
+      <app-animated-text class="about__text" [text]="aboutText()" />
+      <a class="pill-button" href="#contact" (click)="goToContact($event)">Contact Me</a>
+    </div>
+
+    <dl class="about__facts" appReveal [appRevealDelay]="0.2">
+      <div>
+        <dt>Experience</dt>
+        <dd>6+ years</dd>
+      </div>
+      <div>
+        <dt>Focus</dt>
+        <dd>Angular &amp; Full Stack</dd>
+      </div>
+      <div>
+        <dt>Based in</dt>
+        <dd>{{ profile().location }}</dd>
+      </div>
+    </dl>
+  </div>
+</section>

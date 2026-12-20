@@ -1,0 +1,27 @@
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <app-header />
+
+  <div class="hero__title-wrap">
+    <div appReveal [appRevealDelay]="0.15" [appRevealY]="40">
+      <h1 class="hero__title heading-gradient" id="hero-title">Hi, i'm {{ profile().firstName }} </h1>
+    </div>
+  </div>
+
+  <div class="hero__objects hero__objects--face" aria-hidden="true" appMagnetic [appMagneticPadding]="150" [appMagneticStrength]="3">
+    <div class="hero__objects-inner" appReveal [appRevealDelay]="0.6">
+      <div class="hero__object hero__object--face">
+        <img class="hero__portrait" src="/images/hero-portrait.png" alt="" width="611" height="786" />
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__bottom">
+    <div class="hero__copy" appReveal [appRevealDelay]="0.35" [appRevealY]="20">
+      <p class="hero__intro">{{ profile().heroIntro }}</p>
+    </div>
+    <div class="hero__actions" appReveal [appRevealDelay]="0.5" [appRevealY]="20">
+      <a class="outline-button hero__projects" href="#projects" (click)="goTo($event, 'projects')">View Projects</a>
+      <a class="pill-button" href="#contact" (click)="goTo($event, 'contact')">Contact Me</a>
+    </div>
+  </div>
+</section>

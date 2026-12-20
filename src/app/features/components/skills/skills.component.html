@@ -1,0 +1,28 @@
+<section class="skills" id="skills" aria-labelledby="skills-title">
+  <div appReveal [appRevealY]="40">
+    <h2 class="skills__title" id="skills-title">Skills</h2>
+  </div>
+
+  <div class="skills__list">
+    @for (group of skillGroups(); track group.number; let index = $index; let last = $last) {
+      <div
+        class="skills__item"
+        [class.skills__item--last]="last"
+        [class.skills__item--first]="index === 0"
+        appReveal
+        [appRevealDelay]="index * 0.1"
+      >
+        <div class="skills__number">{{ group.number }}</div>
+        <div class="skills__details">
+          <h3 class="skills__name">{{ group.name }}</h3>
+          <p class="skills__description">{{ group.description }}</p>
+          <ul class="skills__tags" [attr.aria-label]="group.name + ' technologies'">
+            @for (skill of group.skills; track skill) {
+              <li>{{ skill }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+  </div>
+</section>

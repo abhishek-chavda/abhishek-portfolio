@@ -1,0 +1,50 @@
+@use 'variables' as *;
+
+@mixin from($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @include from($bp-sm) {
+    @content;
+  }
+}
+
+@mixin md {
+  @include from($bp-md) {
+    @content;
+  }
+}
+
+@mixin gradient-text {
+  background: $gradient-heading;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@mixin section-heading {
+  @include gradient-text;
+  font-size: clamp(3rem, 12vw, 160px);
+  font-weight: $weight-black;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid $color-text;
+    outline-offset: 4px;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
